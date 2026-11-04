@@ -84,3 +84,12 @@ while True:
             if any(value > 0 for value in traditional_food.values()):
                 order_topic["Traditional Food"] = True
             continue
+        ask_forcountinue = input("want to order more(y/n)? ")
+        if ask_forcountinue in ("1","y","yes"):
+            continue
+        else:
+            Checkout = True
+    elif order in ("4","c","checkout","0","n","no"):
+        Checkout = True
+    elif order in ("5","e","exit"):
+        exit()

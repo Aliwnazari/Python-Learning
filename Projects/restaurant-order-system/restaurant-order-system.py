@@ -67,3 +67,20 @@ while True:
             continue
         else:
             Checkout = True
+    elif order in ("2","t","traditional","traditional food"):
+        print("1.Kebab ","\n","2.Ghormeh sabzi ","\n","3.Zereshk rice ","\n","4.Dizi","\n","5.Erase","\n")
+        order_topic["Traditional Food"] = True
+        traditional_order = input("which ones? ").lower().strip()
+        if traditional_order in ("1","k","kebab"):
+            traditional_food["Kebab"]["count"] += int(input("And how many? "))
+        elif traditional_order in ("2","g","ghormeh","ghormeh sabzi"):
+            traditional_food["Ghormeh sabzi"]["count"] += int(input("And how many? "))
+        elif traditional_order in ("3","z","zereshk","zereshk rice"):
+            traditional_food["Zereshk rice"]["count"] += int(input("And how many? "))
+        elif traditional_order in ("4","d","dizi"):
+            traditional_food["Dizi"]["count"] += int(input("And how many? "))       
+        if traditional_order in ("5","e","erase"):
+            order_topic["Traditional Food"] = False
+            if any(value > 0 for value in traditional_food.values()):
+                order_topic["Traditional Food"] = True
+            continue

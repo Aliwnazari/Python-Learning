@@ -139,3 +139,40 @@ while True:
             elif ask_coke in ("0","n","no"):
                 break
         pass 
+
+        print("=========================================")
+        print(f"           {name +" "+ famely} ORDER           ")
+        print("=========================================")
+        topics = []
+        for topic, orderd in order_topic.items():
+            if orderd:
+                topics.append(topic)
+        print(f"your Topic: ", ", ".join(topics))
+        for ffood,fcount in fast_food.items():
+            if fcount > 0:
+                print(f"your food: {ffood}   Number: {fcount}")
+            else:
+                pass
+        for tfood, tcount in traditional_food.items():
+            if tcount > 0:
+                print(f"your food: {tfood}   Number: {tcount}")
+            else:
+                pass
+        for vfood, vcount in vegetarian_food.items():
+            if vcount > 0:
+                print(f"your food: {vfood}   Number: {vcount}")
+            else:
+                pass
+        print("The rest of the order")
+        print("-----------------------------------------")
+        for salad, scount in salad_list.items():
+            if scount > 0:
+                print(f"your salad: {salad}   Number: {scount}")
+            elif scount < 0:
+                print("your salad: NO   Number: NO")
+        for coke, ccount in coke_list.items():
+            if ccount > 0:
+                print(f"your coke: {coke}   Number: {ccount}")
+            elif ccount < 0:
+                print("your coke: NO   Number: NO")
+        break

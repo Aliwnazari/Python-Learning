@@ -117,3 +117,25 @@ while True:
             elif ask_salad in("0","n","no"):
                 break
         pass
+        while True:
+            ask_coke = input("Do yo want cokes or coffes(y/n)? ").lower().strip()
+            if ask_coke in ("1","y","yes"):
+                print("1.Coca-cola ","\n","2.Pepsi ","\n","3.Nescofe","\n","4.Beer","\n","5.Erase","\n")
+                coke_order = input("Which ones? ").lower().strip()
+                order_topic["Cokes or coffes"] = True
+                if coke_order in ("1","c","coca","coca-cola"): 
+                    coke_list["Coca-cola"] += int(input("And how many? "))
+                elif coke_order in ("2","p","pepsi"):
+                    coke_list["Pepsi"] += int(input("And how many? "))
+                elif coke_order in ("3","n","nescofe"):
+                    coke_list["Nescofe"] += int(input("And how many? "))
+                elif coke_order in ("4","b","beer"):
+                    coke_list["Beer"] += int(input("And how many? "))
+                if coke_order in("5","e","erase"):
+                    order_topic["Cokes or coffes"] = False
+                    if any(value > 0 for value in coke_list.values()):
+                        order_topic["Cokes or coffes"] = True
+                    continue
+            elif ask_coke in ("0","n","no"):
+                break
+        pass 

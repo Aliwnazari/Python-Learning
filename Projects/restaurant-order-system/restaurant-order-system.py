@@ -93,3 +93,27 @@ while True:
         Checkout = True
     elif order in ("5","e","exit"):
         exit()
+
+    if Checkout == True :           
+        while True:
+            ask_salad = input("Do you want salads(y/n)? ").lower().strip()
+            if ask_salad in ("1","y","yes"):
+                print("1.Garden salad ","\n","2.Pasta salad ","\n","3.Chicken salad","\n","4.Mixed green salad","\n","5.Erase","\n")
+                salad_order = input("Which ones? ").lower().strip()
+                order_topic["Salads"] = True
+                if salad_order in ("1","g","garden","garden salad"):
+                    salad_list["Garden salad"] += int(input("And how many? "))
+                elif salad_order in ("2","p","pasta","pasta salad"):
+                    salad_list["Pasta salad"] += int(input("And how many? "))
+                elif salad_order in ("3","c","chicken","chicken salad"):
+                    salad_list["Chicken salad"] += int(input("And how many? "))
+                elif salad_order in ("4","m","mixed","green","mixed green salad"):
+                    salad_list["Mixed green salad"] += int(input("And how many? "))
+                if salad_order in("5","e","erase"):
+                    order_topic["Salads"] = False
+                    if any(value > 0 for value in salad_list.values()):
+                        order_topic["Salads"] = True
+                    continue
+            elif ask_salad in("0","n","no"):
+                break
+        pass
